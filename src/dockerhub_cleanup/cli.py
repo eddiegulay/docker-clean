@@ -184,6 +184,13 @@ def main() -> int:
             logger.info("\nDry run complete. No tags were actually deleted.")
         else:
             logger.info("\nCleanup complete!")
+            
+            # Inform about untagged images if tags were deleted
+            if results['deleted_count'] > 0:
+                print("\nℹ️  Note: Untagged images (dangling manifests) cannot be deleted via")
+                print("   Docker Hub's API. Docker Hub's internal garbage collection will")
+                print("   eventually clean them up, but this may take some time.")
+                print("   See README for more details on this limitation.")
 
         return 0 if results['failed_count'] == 0 else 1
 

@@ -13,6 +13,8 @@ Instead of manually deleting tags one by one, this tool connects to Docker Hub, 
 - **Configurable**: CLI options for custom behavior
 - **Professional**: Built with industry best practices (pydantic, type hints, error handling)
 
+> **Note**: This tool works with **tagged images only**. Docker Hub's API does not expose untagged manifests. See [Known Limitations](#known-limitations) for details.
+
 ## Requirements
 
 - Python 3.8 or higher
@@ -201,6 +203,49 @@ cleanup-dockerhub:
 ```bash
 pip install --upgrade -r requirements.txt
 ```
+
+## Known Limitations
+
+### Untagged Images (Dangling Manifests)
+
+**This tool can only delete tagged images.** Docker Hub's public API does not expose untagged image manifests, which means they cannot be listed or deleted programmatically.
+
+#### What are untagged images?
+
+Untagged images (also called "dangling manifests") are image layers that no longer have a tag pointing to them. They are created when:
+
+- You push a new image with an existing tag name (the old manifest becomes untagged)
+- You delete a tag through the API or Docker Hub web interface
+- You overwrite tags during CI/CD deployments
+
+#### Why can't this tool delete them?
+
+Docker Hub's `/v2/repositories/{repo}/tags` API endpoint only returns **tagged** images. There is no public API endpoint to:
+- List untagged manifests
+- Delete untagged manifests
+- Trigger garbage collection
+
+This is a known limitation of Docker Hub's hosted service.
+
+#### What happens to untagged images?
+
+Docker Hub has an internal garbage collection process that eventually cleans up untagged images. However:
+- This process is **not user-controlled**
+- It's **not immediate** (can take hours or days)
+- There's **no documented retention policy**
+- Storage may not be reclaimed right away even after deleting tags
+
+#### Workarounds
+
+1. **Wait for Docker Hub's garbage collection**: This is currently the only option for Docker Hub users
+2. **Use a self-hosted registry**: Private Docker registries give you full control over garbage collection via the `registry garbage-collect` command
+3. **Monitor Docker's updates**: Docker is reportedly working on providing better tools for managing untagged images
+
+#### Related Resources
+
+- [Docker Hub API Documentation](https://docs.docker.com/docker-hub/api/latest/)
+- [Docker Registry Garbage Collection](https://docs.docker.com/registry/garbage-collection/)
+
 
 ## Example Output
 
