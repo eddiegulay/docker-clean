@@ -4,22 +4,22 @@
 
 Instead of manually deleting tags one by one, this tool connects to Docker Hub, identifies the most recently pushed image, and removes everything else—keeping your repository lean, organized, and cost-effective.
 
-## ✨ Features
+## Features
 
-- 🔒 **Secure**: Uses environment variables for credentials (never hardcoded)
-- 🎯 **Smart**: Automatically keeps the most recently pushed tag
-- 🛡️ **Safe**: Dry-run mode and confirmation prompts prevent accidents
-- 📊 **Informative**: Detailed logging with color-coded output
-- ⚙️ **Configurable**: CLI options for custom behavior
-- 🏗️ **Professional**: Built with industry best practices (pydantic, type hints, error handling)
+- **Secure**: Uses environment variables for credentials (never hardcoded)
+- **Smart**: Automatically keeps the most recently pushed tag
+- **Safe**: Dry-run mode and confirmation prompts prevent accidents
+- **Informative**: Detailed logging with color-coded output
+- **Configurable**: CLI options for custom behavior
+- **Professional**: Built with industry best practices (pydantic, type hints, error handling)
 
-## 📋 Requirements
+## Requirements
 
 - Python 3.8 or higher
 - Docker Hub account with access token
 - Repository with tags to clean up
 
-## 🚀 Installation
+## Installation
 
 ### Option 1: Install from source (recommended for development)
 
@@ -35,7 +35,7 @@ pip install -e .
 pip install -r requirements.txt
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 ### 1. Create a Docker Hub Access Token
 
@@ -68,7 +68,7 @@ export DOCKERHUB_TOKEN="dckr_pat_xxxxxxxxxxxxx"
 export DOCKERHUB_REPO="username/repository"
 ```
 
-## 📖 Usage
+## Usage
 
 ### Basic usage
 
@@ -116,7 +116,7 @@ dockerhub-cleanup --verbose
 dockerhub-cleanup --keep-tag v1.0.0 --dry-run --verbose
 ```
 
-## 🔐 Security Best Practices
+## Security Best Practices
 
 1. **Never commit `.env` files** - They're already in `.gitignore`
 2. **Use access tokens, not passwords** - More secure and can be revoked
@@ -124,7 +124,7 @@ dockerhub-cleanup --keep-tag v1.0.0 --dry-run --verbose
 4. **Rotate tokens regularly** - Generate new tokens periodically
 5. **Use dry-run first** - Always preview deletions before executing
 
-## 🛠️ CI/CD Integration
+## CI/CD Integration
 
 ### GitHub Actions
 
@@ -177,7 +177,7 @@ cleanup-dockerhub:
     DOCKERHUB_REPO: $DOCKERHUB_REPO
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### "Authentication failed"
 
@@ -202,7 +202,7 @@ cleanup-dockerhub:
 pip install --upgrade -r requirements.txt
 ```
 
-## 📊 Example Output
+## Example Output
 
 ```
 2025-11-28 13:56:07 - INFO     - Docker Hub Cleanup Tool v1.0.0
@@ -240,18 +240,18 @@ Failed deletions:     0
 2025-11-28 13:56:25 - INFO     - Cleanup complete!
 ```
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License.
 
-## 👨‍💻 Author
+## Author
 
 **Eddie Gulay**
 
 ---
 
-**⭐ If this tool saved you time and money, consider giving it a star!**
+**If this tool saved you time and money, consider giving it a star!**
